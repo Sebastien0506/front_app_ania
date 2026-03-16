@@ -14,7 +14,7 @@ export class ChannelComponent implements OnInit {
 
   messages: Message[] = [];
   channelId!: string;
-  private socket!: WebSocket;
+  // private socket!: WebSocket;
 
   constructor(
     private channelService: ChannelServiceService,
@@ -30,31 +30,33 @@ export class ChannelComponent implements OnInit {
   ngOnInit(): void {
     this.route.paramMap.subscribe(params => {
       const id = params.get("id");
-      if (!id) return;
+
+      if(!id) return;
 
       this.channelId = id;
 
-      // 🔥 Ferme ancien socket si existe
-      if (this.socket) {
-        this.socket.close();
-      }
-
+      //1) On charge ce qu'il y a déjà en db
       this.loadMessage();
 
-      this.socket = new WebSocket(
+      //2) On déclenche le sync historique UNE fois
+      this.channelService.syncChannel(this.channelId).subscribe();
+
+      //3) WebSocket temps réel
+      const socket = new WebSocket(
         `ws://localhost:8000/ws/channel/${this.channelId}/`
       );
-
-      this.socket.onmessage = (event) => {
+      socket.onmessage = (event) => {
         const message = JSON.parse(event.data);
         this.messages.push(message);
       };
     });
+    
+    
   }
 
-  ngOnDestroy(): void {
-    if (this.socket) {
-      this.socket.close();
-    }
-  }
+  // ngOnDestroy(): void {
+  //   if (this.socket) {
+  //     this.socket.close();
+  //   }
+  // }
 }

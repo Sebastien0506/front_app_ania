@@ -1,0 +1,32 @@
+:host {
+    flex: 1;
+    display: flex;
+    justify-content: center; /* centre le bloc messages */
+  }
+  
+  .channel-container {
+    width: 800px; /* largeur max du chat */
+    display: flex;
+    flex-direction: column;
+    padding: 30px 0; /* espace vertical */
+  }
+  
+  .messages {
+    flex: 1;
+    padding: 0 20px; /* espace interne */
+    color: white;
+  }
+  
+  .message {
+    margin-bottom: 20px;
+  }
+  
+  .message-header {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+  
+  .message p {
+    margin: 6px 0 0 0;
+  }

@@ -4,7 +4,7 @@ import { Injectable } from '@angular/core';
 export interface Message{
   author: string;
   content: string;
-  created_at: Date;
+  discord_created_at: Date;
 }
 @Injectable({
   providedIn: 'root'
@@ -13,12 +13,13 @@ export class ChannelServiceService {
 
   constructor(private http: HttpClient) { }
 
-  // getChannel(guildId: number) {
-  //   return this.http.get(
-  //     `http://localhost:8000/api/channels/?guild_id=${guildId}`,
-  //     {withCredentials: true}
-  //   );
-  // }
+  syncChannel(channelId: string) {
+    return this.http.post(
+      `http://localhost:8000/api/trigger_sync/${channelId}/`,
+      {},
+      {withCredentials: true}
+    );
+  }
 
   getMessage(channelId: string) {
     return this.http.get<Message[]>(

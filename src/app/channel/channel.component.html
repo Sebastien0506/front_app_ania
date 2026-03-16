@@ -1,5 +1,24 @@
-<div *ngFor="let msg of messages" class="message">
+<!-- <div *ngFor="let msg of messages" class="message">
     <strong>{{msg.author}}</strong>
-    <small>{{ msg.created_at | date:'short'}}</small>
+    <small>{{ msg.discord_created_at | date:'short'}}</small>
     <p>{{ msg.content}}</p>
-</div>
+</div> -->
+
+<div class="channel-container">
+
+    <div class="messages" #scrollContainer>
+      <div *ngFor="let msg of messages" class="message">
+        <div class="message-header">
+          <strong>{{ msg.author }}</strong>
+          <small>{{ msg.discord_created_at | date:'short' }}</small>
+        </div>
+        <p>{{ msg.content }}</p>
+      </div>
+    </div>
+  
+    <!-- <div class="message-input">
+      <input type="text" placeholder="Écrire un message..." />
+      <button>Envoyer</button>
+    </div> -->
+  
+  </div>
