@@ -1,12 +1,12 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { ChannelServiceService, Message } from './channel-service.service';
-import { NgFor, DatePipe } from '@angular/common';
+import { NgFor, DatePipe, NgIf } from '@angular/common';
 
 @Component({
   selector: 'app-channel',
   standalone: true,
-  imports: [NgFor, DatePipe],
+  imports: [NgFor, DatePipe, NgIf],
   templateUrl: './channel.component.html',
   styleUrl: './channel.component.css'
 })
@@ -15,6 +15,7 @@ export class ChannelComponent implements OnInit {
   messages: Message[] = [];
   channelId!: string;
   // private socket!: WebSocket;
+  isLoaded = false;
 
   constructor(
     private channelService: ChannelServiceService,
@@ -24,6 +25,8 @@ export class ChannelComponent implements OnInit {
   loadMessage() {
     this.channelService.getMessage(this.channelId).subscribe(data => {
       this.messages = data;
+      this.isLoaded = true;
+      console.log("Messages chargés :", this.messages.length);
     });
   }
 

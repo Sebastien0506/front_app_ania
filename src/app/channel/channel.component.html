@@ -14,11 +14,12 @@
         </div>
         <p>{{ msg.content }}</p>
       </div>
+      
     </div>
-  
-    <!-- <div class="message-input">
+    
+    <div class="message-input" *ngIf="isLoaded">
       <input type="text" placeholder="Écrire un message..." />
       <button>Envoyer</button>
-    </div> -->
+    </div>
   
   </div>
