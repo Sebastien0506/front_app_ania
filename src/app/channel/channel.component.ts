@@ -2,11 +2,12 @@ import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { ChannelServiceService, Message } from './channel-service.service';
 import { NgFor, DatePipe, NgIf } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-channel',
   standalone: true,
-  imports: [NgFor, DatePipe, NgIf],
+  imports: [NgFor, DatePipe, NgIf, FormsModule],
   templateUrl: './channel.component.html',
   styleUrl: './channel.component.css'
 })
@@ -16,6 +17,7 @@ export class ChannelComponent implements OnInit {
   channelId!: string;
   // private socket!: WebSocket;
   isLoaded = false;
+  showModal: boolean = false;
 
   constructor(
     private channelService: ChannelServiceService,
@@ -57,9 +59,33 @@ export class ChannelComponent implements OnInit {
     
   }
 
-  // ngOnDestroy(): void {
-  //   if (this.socket) {
-  //     this.socket.close();
-  //   }
-  // }
+  messageText : string = '';
+  validate_input() {
+    this.showModal = false;
+    //On vérifie si l'input est vide ou pas 
+    if(!this.messageText || this.messageText.trim() === '') {
+      this.showModal = true;
+      return;
+    }
+    
+    //On fait une boucle for pour vérifier tous les caractères dans le messages
+    for (let i = 0; i < this.messageText.length; i++) {
+      const code = this.messageText.charCodeAt(i);
+
+      const isUpper = code >= 65 && code <= 90;
+      const isLower = code >= 97 && code <= 122;
+      const isNumber = code >= 48 && code <= 57;
+      const isSpace = code === 32;
+      const isVirgule = code === 44;
+      const isPoint = code === 46;
+      const isApo = code === 39;
+
+      if(!(isUpper || isLower || isNumber || isSpace || isVirgule || isPoint || isApo)) {
+        this.showModal = true;
+        return;
+      }
+    }
+
+  }
+  
 }
