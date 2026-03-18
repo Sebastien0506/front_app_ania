@@ -28,5 +28,10 @@ export class ChannelServiceService {
     )
   }
 
+  sendMessage(message: string) {
+    return this.http.post(`http://localhost:8000/api/on_message/`, {message}, 
+      {withCredentials: true} )
+  }
+
 
 }

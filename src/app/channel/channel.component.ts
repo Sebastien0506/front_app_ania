@@ -4,6 +4,7 @@ import { ChannelServiceService, Message } from './channel-service.service';
 import { NgFor, DatePipe, NgIf } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 
+
 @Component({
   selector: 'app-channel',
   standalone: true,
@@ -18,6 +19,7 @@ export class ChannelComponent implements OnInit {
   // private socket!: WebSocket;
   isLoaded = false;
   showModal: boolean = false;
+  messageShowModal = '';
 
   constructor(
     private channelService: ChannelServiceService,
@@ -60,12 +62,13 @@ export class ChannelComponent implements OnInit {
   }
 
   messageText : string = '';
-  validate_input() {
+  validate_input(): boolean {
     this.showModal = false;
     //On vérifie si l'input est vide ou pas 
     if(!this.messageText || this.messageText.trim() === '') {
       this.showModal = true;
-      return;
+      this.messageShowModal = "Le message ne contient aucun caractères.";
+      return false;
     }
     
     //On fait une boucle for pour vérifier tous les caractères dans le messages
@@ -82,10 +85,33 @@ export class ChannelComponent implements OnInit {
 
       if(!(isUpper || isLower || isNumber || isSpace || isVirgule || isPoint || isApo)) {
         this.showModal = true;
-        return;
+        this.messageShowModal = "Le message contient des caractères non autorisé.";
+        return false;
       }
     }
 
+    return true;
+
+  }
+
+  sendMessageDiscord(): void {
+    const isValid = this.validate_input();
+    
+
+    if(!isValid){
+      this.showModal = true;
+      return;
+    };
+
+    const message = this.messageText;
+    this.channelService.sendMessage(message).subscribe({
+      next: () => {
+        this.messageShowModal = "Message envoyer avec succès.";
+      },
+      error: () => {
+        this.messageShowModal = "Erreur lors de l'envoi du message.";
+      }
+    });
   }
   
 }
